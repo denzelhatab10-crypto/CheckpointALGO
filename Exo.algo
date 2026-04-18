@@ -1,0 +1,25 @@
+ALGORITHM SentenceAnalysis
+VAR
+    length, words, vowels : INTEGER
+    ch : CHARACTER
+BEGIN
+    length := 0
+    words := 0
+    vowels := 0
+    READ(ch)
+    WHILE ch <> '.' DO
+        length := length + 1
+        IF ch = ' ' THEN
+            words := words + 1
+        ELSE
+            IF ch = 'a' OR ch = 'e' OR ch = 'i' OR ch = 'o' OR ch = 'u' OR ch = 'A' OR ch = 'E' OR ch = 'I' OR ch = 'O' OR ch = 'U' THEN
+                vowels := vowels + 1
+            END IF
+        END IF
+        READ(ch)
+    END WHILE
+    length := length + 1
+    WRITE('Length: ', length)
+    WRITE('Words: ', words + 1)
+    WRITE('Vowels: ', vowels)
+END
